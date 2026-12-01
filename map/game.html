@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="香氣歸島｜根本芳療 Dhyana">
+<meta property="og:description" content="把精油送回它的香調島：10 題，每題 15 秒。">
+<style>html{-webkit-text-size-adjust:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<title>香氣歸島</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700&display=swap">
+<style>
+/* Layout: one column card game, editorial magazine look (single paper theme by design) */
+:root {
+  --paper: #F5F1E8; --ink: #1E2B24; --muted: #4A564F; --amber: #8A5216; --amber-lt: #E0A458;
+  --rule: #1E2B24; --good: #2E7D4F; --bad: #A33A2A; --card: #FFFDF7;
+  --display: 'Playfair Display', 'Noto Serif TC', Georgia, serif;
+  --body: 'Noto Sans TC', 'PingFang TC', system-ui, sans-serif;
+  color-scheme: light;
+}
+body { background: var(--paper); color: var(--ink); font-family: var(--body); font-weight: 500; font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px; }
+.wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+.head { border-top: 3px solid var(--rule); padding-top: 14px; display: flex; flex-direction: column; gap: 4px; }
+.kicker { display: flex; align-items: center; gap: 12px; }
+.num { font-family: var(--display); font-style: italic; font-size: 34px; line-height: 1; color: #B5844F; margin: 0; }
+.pill { font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: .3em; color: var(--amber); border: 1.5px solid var(--amber); border-radius: 999px; padding: 3px 12px; margin: 0; }
+h1 { font-family: var(--display); font-weight: 900; font-size: clamp(34px, 9vw, 46px); line-height: 1.15; color: var(--amber); margin: 6px 0 0; }
+.en { font-family: var(--display); font-style: italic; font-weight: 700; font-size: 18px; margin: 0; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+button { font: inherit; cursor: pointer; }
+.btn { background: var(--ink); color: var(--paper); border: 0; border-radius: 999px; padding: 14px 28px; font-weight: 700; font-size: 17px; letter-spacing: .05em; }
+.btn:focus-visible, .isle:focus-visible, input:focus-visible { outline: 3px solid var(--amber-lt); outline-offset: 2px; }
+.btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+input { font: inherit; font-size: 17px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 12px; background: var(--card); color: var(--ink); width: 100%; box-sizing: border-box; }
+.rules { border-top: 1.5px solid var(--rule); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.status { display: flex; justify-content: space-between; align-items: baseline; font-variant-numeric: tabular-nums; }
+.status b { font-family: var(--display); font-size: 24px; color: var(--amber); }
+.timer { height: 10px; background: #E3DCCB; border-radius: 999px; overflow: hidden; }
+.timer i { display: block; height: 100%; width: 100%; background: var(--amber-lt); border-radius: 999px; transform-origin: left; }
+.card { background: var(--card); border-top: 3px solid var(--rule); padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.type { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .15em; color: var(--paper); background: var(--amber); border-radius: 999px; padding: 2px 10px; }
+.name { font-family: var(--display); font-weight: 900; font-size: clamp(30px, 8vw, 40px); line-height: 1.2; color: var(--ink); }
+.latin { font-family: var(--display); font-style: italic; font-size: 17px; color: var(--muted); }
+.where { font-size: 15px; color: var(--muted); }
+.q { font-weight: 700; font-size: 17px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.isle { border: 2px solid transparent; border-radius: 14px; padding: 10px 6px 9px; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--ink); min-height: 72px; }
+.isle .z { font-weight: 700; font-size: 16px; }
+.isle .s { font-size: 12px; color: #3A453E; }
+.isle[disabled] { cursor: default; opacity: .45; }
+.isle.right { opacity: 1; border-color: var(--good); box-shadow: 0 0 0 2px var(--good) inset; }
+.isle.wrong { opacity: 1; border-color: var(--bad); }
+.reveal { border-top: 1.5px solid var(--rule); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.verdict { font-weight: 700; font-size: 18px; }
+.verdict.ok { color: var(--good); } .verdict.no { color: var(--bad); }
+.lead { font-size: 15px; }
+.story { font-size: 15px; color: var(--muted); border-left: 3px solid var(--amber-lt); padding-left: 10px; }
+.score { font-family: var(--display); font-weight: 900; font-size: 88px; line-height: 1; color: var(--amber); font-variant-numeric: tabular-nums; }
+.titlebadge { font-family: var(--display); font-weight: 900; font-size: 30px; }
+.show { background: var(--ink); color: var(--paper); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.show .score { color: var(--amber-lt); }
+.foot { font-size: 12px; color: var(--muted); border-top: 1px solid #CFC6B2; padding-top: 10px; }
+a { color: var(--amber); }
+@media (prefers-reduced-motion: reduce) { .timer i { transition: none !important; } }
+</style>
+
+</head><body>
+<div class="wrap">
+  <header class="head">
+    <div class="kicker"><p class="num">09</p><p class="pill">GAME</p></div>
+    <h1>香氣歸島</h1>
+    <p class="en">Return the Scent to Its Isle</p>
+  </header>
+
+  <section id="start" style="display:flex; flex-direction:column; gap:16px;">
+    <p>每支精油都來自植物的某個部位：花、葉、木、籽、根、樹脂⋯⋯根本把它們分成九座<b>香調島</b>。看名字、學名和產地，把它送回正確的島！</p>
+    <div class="rules">
+      <p>・共 10 題，每題 15 秒</p>
+      <p>・答對 100 分，越快答再加分</p>
+      <p>・提示：大多數島是依「萃取部位」分的，只有<b>辛香島</b>是跨部位的辛香調</p>
+    </div>
+    <label for="nick" class="q">你的暱稱</label>
+    <input id="nick" maxlength="12" placeholder="例如：生技所小明" autocomplete="off">
+    <div class="row"><button class="btn" id="go" type="button">開始挑戰</button></div>
+  </section>
+
+  <section id="play" hidden style="display:flex; flex-direction:column; gap:14px;">
+    <div class="status"><span id="prog">第 1 / 10 題</span><span>分數 <b id="pts">0</b></span></div>
+    <div class="timer" aria-hidden="true"><i id="bar"></i></div>
+    <article class="card">
+      <span class="type" id="ctype"></span>
+      <p class="name" id="cname"></p>
+      <p class="latin" id="clatin"></p>
+      <p class="where" id="cwhere"></p>
+    </article>
+    <p class="q">它屬於哪一座島？</p>
+    <div class="grid" id="grid"></div>
+    <div class="reveal" id="reveal" hidden>
+      <p class="verdict" id="verdict"></p>
+      <p class="lead" id="rlead"></p>
+      <p class="story" id="rstory"></p>
+      <div class="row"><button class="btn" id="next" type="button">下一題</button></div>
+    </div>
+  </section>
+
+  <section id="end" hidden style="display:flex; flex-direction:column; gap:16px;">
+    <div class="show">
+      <p id="enick" style="font-weight:700;"></p>
+      <p class="score" id="escore">0</p>
+      <p>答對 <b id="ecorrect">0</b> / 10 題</p>
+      <p class="titlebadge" id="etitle"></p>
+    </div>
+    <p class="muted">把這個畫面舉起來給講者看，最高分的同學有精油小樣！</p>
+    <div class="row">
+      <button class="btn" id="again" type="button">再玩一次</button>
+      <a class="btn ghost" href="isles.html" style="text-decoration:none;">逛逛香調島群</a>
+    </div>
+  </section>
+
+  <p class="foot">資料：根本芳療 Dhyana 香調島群（204 支精油與純露）｜屏科大專題演講 2026.12.02</p>
+</div>
+
+<script>
+const ISLES = [{"key": "resin", "zh": "凝脂島", "sub": "樹脂", "top": "#D9B184", "lead": "樹受傷才有樹脂。人類最早用的香就是這一類——先會燒，才會蒸餾。", "no": 1}, {"key": "herb", "zh": "草本島", "sub": "全株 · 草本", "top": "#B7C78F", "lead": "整株一起採、一起蒸。草本的香最貼近生活，也最常出現在廚房裡。", "no": 2}, {"key": "flower", "zh": "花綻島", "sub": "花", "top": "#E3C3CB", "lead": "香氣在花裡的，幾乎都嬌貴：花期短、出油率低，而且多半得在天亮前採。", "no": 3}, {"key": "seed", "zh": "籽香島", "sub": "籽 · 豆莢", "top": "#D9CBA8", "lead": "籽把一整棵植物的可能性縮成一顆。香氣濃，用量都很小。", "no": 4}, {"key": "leaf", "zh": "葉香島", "sub": "葉", "top": "#A8C686", "lead": "葉子是植物的工廠，也是最耐蒸餾的部位。同一棵樹的葉和木，氣味常常是兩回事。", "no": 5}, {"key": "fruit", "zh": "果悅島", "sub": "果", "top": "#E6C87C", "lead": "果皮上的油囊，一壓就破。冷壓不加熱，所以它們是最接近「新鮮」的那一類。", "no": 6}, {"key": "spice", "zh": "辛香島", "sub": "跨部位 · 辛香調", "top": "#D79A72", "lead": "這一島不是按部位分的。丁香長在花上、肉桂是樹皮、肉荳蔻是籽——部位各不相同，氣味卻是同一家。", "no": 7}, {"key": "wood", "zh": "木禪島", "sub": "木 · 材心", "top": "#7E9B76", "lead": "木質香要等。心材得長上幾十年甚至上百年才結得出香氣，所以它們多半來自林場而不是農田。", "no": 8}, {"key": "earth", "zh": "苔泥島", "sub": "根 · 大地", "top": "#9DAE83", "lead": "根在土裡長，氣味也帶著土。多半得挖出來、洗淨、再陰乾上好一陣子——薑、大良薑、廣藿香不全是根，但氣味是同一家。", "no": 9}];
+const ITEMS = [{"n": "白玉蘭", "l": "Michelia alba", "t": "純露", "i": "flower", "w": "屏東縣 · 大武山下", "s": "晚上七點，月亮剛爬上天際。對玉蘭而言，入夜不是一天的結束，而是採花的開始。"}, {"n": "黃梔花", "l": "Gardenia jasminoides", "t": "純露", "i": "flower", "w": "屏東縣高樹鄉泰山村", "s": ""}, {"n": "野薑花", "l": "Hedychium coronarium", "t": "純露", "i": "flower", "w": "屏東縣牡丹鄉", "s": "台灣人也叫它蝶仔花。遠遠望去，還以為是一隻隻白蝴蝶。十年來，我們和屏東牡丹鄉的在地夥伴，一起採這種花。"}, {"n": "柳杉", "l": "Cryptomeria japonica", "t": "純露", "i": "leaf", "w": "新竹縣五峰鄉 · 永泰林場", "s": "這款樹是日本時代種落來的。新竹五峰的山坡，一百一十四年來換過好幾代。"}, {"n": "龍柏", "l": "Juniperus chinensis 'Kaizuka'", "t": "精油", "i": "wood", "w": "高雄市旗山區、南投縣 · 中海拔林地", "s": "走進台灣的墓園，門前常站著一棵龍柏。"}, {"n": "絲柏", "l": "Cupressus sempervirens", "t": "精油", "i": "leaf", "w": "義大利 · 托斯卡尼、法國 · 普羅旺斯 瓦朗索勒", "s": "跨過海洋，地中海的中世紀墓園也有一棵絲柏在守候。兩座墓園，隔著一整片海，各自站著一棵樹。"}, {"n": "青蓮花", "l": "Nymphaea caerulea", "t": "純露", "i": "flower", "w": "台南市白河區、高雄市旗山區", "s": "根扎在池底厚重的淤泥裡，花卻乾淨地探出水面。若無深邃的黑暗，便襯托不出純粹的光明。"}, {"n": "香草", "l": "Vanilla planifolia", "t": "純露", "i": "seed", "w": "印尼 · 中爪哇、屏東縣", "s": "一朵香草花只開一天，要靠人工授粉。"}, {"n": "阿曼乳香", "l": "Boswellia sacra", "t": "精油・純露", "i": "resin", "w": "阿曼 · 佐法爾省", "s": "阿曼乳香，是樹皮切開後緩緩凝結的樹脂。"}, {"n": "奧圖玫瑰", "l": "Rosa damascena", "t": "純露", "i": "flower", "w": "保加利亞 · 卡贊勒克", "s": "保加利亞玫瑰谷的奧圖玫瑰，天亮前採收、銅鍋蒸餾。"}, {"n": "岩玫瑰", "l": "Cistus ladanifer", "t": "純露", "i": "resin", "w": "西班牙 · 安達盧西亞", "s": "兩款純露都被叫做玫瑰。一個是清晨的花瓣，一個是夏天的樹脂。"}, {"n": "杭白菊", "l": "Chrysanthemum morifolium", "t": "純露", "i": "flower", "w": "苗栗縣銅鑼鄉", "s": ""}, {"n": "檜木", "l": "Chamaecyparis obtusa var. formosana", "t": "純露", "i": "wood", "w": "台東縣關山鎮", "s": "台灣高海拔雲霧森林裡珍貴的木材。"}, {"n": "柳丁花 · 柳橙花", "l": "Citrus sinensis", "t": "純露", "i": "flower", "w": "台南市東山區", "s": ""}, {"n": "金棗", "l": "Fortunella margarita", "t": "純露", "i": "fruit", "w": "宜蘭縣", "s": ""}, {"n": "洛神", "l": "Hibiscus sabdariffa", "t": "純露", "i": "flower", "w": "台東縣", "s": ""}, {"n": "格陵蘭喇叭茶", "l": "Rhododendron groenlandicum", "t": "純露", "i": "leaf", "w": "加拿大 · 魁北克 薩格奈—聖讓湖", "s": "學名 Rhododendron groenlandicum 寫著「格陵蘭的」，但它實際上長在魁北克的針葉林與泥炭地裡。名字留在那裡，樹不在。"}, {"n": "貞潔樹", "l": "Vitex agnus-castus", "t": "純露", "i": "fruit", "w": "高雄市旗山區", "s": ""}, {"n": "廣藿香", "l": "Pogostemon cablin", "t": "純露", "i": "earth", "w": "高雄市旗山區、印尼 · 中爪哇", "s": "印尼是全世界廣藿香精油的主要來源。深根大地自己也種過一輪。"}, {"n": "檸檬羅勒", "l": "Ocimum × citriodorum", "t": "純露", "i": "herb", "w": "高雄市旗山區", "s": ""}, {"n": "阿密茴", "l": "Ammi visnaga", "t": "精油・純露", "i": "seed", "w": "摩洛哥 · 中亞特拉斯 阿茲魯、高雄市旗山區", "s": ""}, {"n": "牛膝草", "l": "Hyssopus officinalis", "t": "純露", "i": "herb", "w": "高雄市旗山區", "s": ""}, {"n": "紅紫蘇", "l": "Perilla frutescens var. crispa", "t": "純露", "i": "leaf", "w": "高雄市旗山區", "s": ""}, {"n": "晚香玉", "l": "Polianthes tuberosa", "t": "純露", "i": "flower", "w": "屏東縣 · 大武山下", "s": "晚香玉與茉莉不適合蒸餾取精油，純露卻留下了另一組香氣。都是等待，也都是分寸。"}, {"n": "茉莉", "l": "Jasminum sambac", "t": "純露", "i": "flower", "w": "彰化縣花壇鄉、屏東縣", "s": "有些花，白天是安靜的，太陽下山以後香氣才真正開始。"}, {"n": "膠冷杉", "l": "Abies balsamea", "t": "精油", "i": "leaf", "w": "加拿大 · 魁北克 薩格奈—聖讓湖", "s": ""}, {"n": "黑雲杉", "l": "Picea mariana", "t": "精油", "i": "leaf", "w": "加拿大 · 魁北克 薩格奈—聖讓湖", "s": ""}, {"n": "道格拉斯杉", "l": "Pseudotsuga menziesii", "t": "精油", "i": "leaf", "w": "阿根廷 · 巴塔哥尼亞 安地斯東麓", "s": "原生於北美西部的喀斯喀特與洛磯山脈，在安地斯東麓被阿根廷政府種成人工林。"}, {"n": "西黃松", "l": "Pinus ponderosa", "t": "精油", "i": "leaf", "w": "阿根廷 · 巴塔哥尼亞 安地斯東麓", "s": "原生於北美西部的喀斯喀特與洛磯山脈，在安地斯東麓被阿根廷政府種成人工林。"}, {"n": "秘魯聖木", "l": "Bursera graveolens", "t": "精油", "i": "wood", "w": "秘魯 · 皮烏拉乾燥林", "s": ""}, {"n": "多香果", "l": "Pimenta dioica", "t": "精油", "i": "spice", "w": "牙買加", "s": ""}, {"n": "癒創木", "l": "Bulnesia sarmientoi", "t": "精油", "i": "wood", "w": "巴拉圭 · 大查科平原", "s": "長得極慢，心材要數十年才成形。"}, {"n": "花梨木", "l": "Aniba rosaeodora", "t": "精油", "i": "wood", "w": "巴西 · 亞馬遜州", "s": ""}, {"n": "邁索爾檀香", "l": "Santalum album", "t": "精油", "i": "wood", "w": "印度 · 卡納塔卡邦 邁索爾", "s": ""}, {"n": "醒目薰衣草", "l": "Lavandula × intermedia", "t": "精油・純露", "i": "flower", "w": "法國 · 普羅旺斯 瓦朗索勒", "s": ""}, {"n": "快樂鼠尾草", "l": "Salvia sclarea", "t": "精油・純露", "i": "flower", "w": "法國 · 普羅旺斯 瓦朗索勒", "s": ""}, {"n": "食屍醇薰衣草", "l": "Lavandula luisieri", "t": "精油", "i": "flower", "w": "西班牙 · 安達盧西亞", "s": ""}, {"n": "瓦倫西亞橙", "l": "Citrus sinensis 'Valencia'", "t": "精油", "i": "fruit", "w": "西班牙 · 安達盧西亞", "s": ""}, {"n": "岩玫瑰（克里特）", "l": "Cistus creticus", "t": "精油", "i": "leaf", "w": "希臘 · 克里特島", "s": "和安達盧西亞的岩玫瑰（Cistus ladanifer，取勞丹脂）是不同的種。"}, {"n": "真正薰衣草", "l": "Lavandula angustifolia", "t": "精油・純露", "i": "flower", "w": "法國 · 普羅旺斯 瓦朗索勒、希臘 · 克里特島", "s": ""}, {"n": "香脂甜馬鬱蘭", "l": "Origanum majorana", "t": "精油", "i": "herb", "w": "日本 · 北海道 富良野", "s": ""}, {"n": "北見薄荷", "l": "Mentha arvensis", "t": "精油・純露", "i": "herb", "w": "日本 · 北海道 北見", "s": "北見在二十世紀初是全世界薄荷的主產地，一度供應全球七成的薄荷腦。"}, {"n": "桉油醇迷迭香", "l": "Rosmarinus officinalis CT 1,8-cineole", "t": "精油・純露", "i": "herb", "w": "摩洛哥 · 中亞特拉斯 阿茲魯", "s": ""}, {"n": "大西洋雪松", "l": "Cedrus atlantica", "t": "精油", "i": "wood", "w": "摩洛哥 · 中亞特拉斯 阿茲魯", "s": ""}, {"n": "苦橙葉", "l": "Citrus aurantium", "t": "精油・純露", "i": "leaf", "w": "巴拉圭 · 亞松森一帶", "s": "全世界的苦橙葉精油主要來自巴拉圭。"}, {"n": "馬黛茶", "l": "Ilex paraguariensis", "t": "精油・純露", "i": "leaf", "w": "巴拉圭 · 亞松森一帶、阿根廷", "s": ""}, {"n": "摩洛哥玫瑰", "l": "Rosa centifolia", "t": "精油・純露", "i": "flower", "w": "北非摩洛哥 · 玫瑰谷 Kalaat M'gouna", "s": "摩洛哥玫瑰谷目前有兩個品種：Rosa centifolia（千葉玫瑰）與 Rosa damascena（大馬士革玫瑰）。"}, {"n": "尼泊爾絲柏木", "l": "Cupressus torulosa", "t": "精油", "i": "wood", "w": "尼泊爾 · 喜馬拉雅高山地區", "s": "和地中海絲柏（Cupressus sempervirens）是不同的種。木與葉分開蒸餾，是兩支。"}, {"n": "尼泊爾絲柏葉", "l": "Cupressus torulosa", "t": "精油", "i": "leaf", "w": "尼泊爾 · 喜馬拉雅高山地區", "s": ""}, {"n": "密花澳洲檀香", "l": "Santalum spicatum", "t": "精油", "i": "wood", "w": "澳洲 · 西澳內陸", "s": "半寄生植物，要靠旁邊的樹才活得下去。"}, {"n": "茶樹", "l": "Melaleuca alternifolia", "t": "精油・純露", "i": "leaf", "w": "澳洲 · 新南威爾斯北部", "s": ""}, {"n": "昆士亞", "l": "Kunzea ambigua", "t": "精油", "i": "leaf", "w": "澳洲 · 新南威爾斯北部", "s": ""}, {"n": "藍絲柏", "l": "Callitris intratropica", "t": "精油", "i": "wood", "w": "澳洲 · 西北澳 金伯利", "s": "精油是藍色的，來自木材裡的癒創天藍烴。"}, {"n": "松紅梅", "l": "Leptospermum scoparium", "t": "精油・純露", "i": "leaf", "w": "紐西蘭 · 北島東角", "s": ""}, {"n": "卡奴卡", "l": "Kunzea ericoides", "t": "精油・純露", "i": "leaf", "w": "紐西蘭 · 北島東角", "s": ""}, {"n": "岬角甘菊", "l": "Eriocephalus punctulatus", "t": "精油", "i": "flower", "w": "南非 · 西開普 凡波斯", "s": ""}, {"n": "圓葉布枯", "l": "Agathosma betulina", "t": "精油", "i": "leaf", "w": "南非 · 西開普 凡波斯", "s": ""}, {"n": "綠花白千層", "l": "Melaleuca quinquenervia", "t": "精油・純露", "i": "leaf", "w": "馬達加斯加", "s": ""}, {"n": "桉油樟羅文莎葉", "l": "Cinnamomum camphora CT 1,8-cineole", "t": "精油・純露", "i": "leaf", "w": "馬達加斯加", "s": "樟樹被帶到馬達加斯加之後，化學型變了——成了以桉油醇為主的羅文莎葉。"}, {"n": "特級依蘭", "l": "Cananga odorata", "t": "精油", "i": "flower", "w": "馬達加斯加 · 北端 諾西貝", "s": "「特級」指的是蒸餾最初段取下的那一部分。"}, {"n": "黑胡椒", "l": "Piper nigrum", "t": "精油・純露", "i": "spice", "w": "印尼 · 蘇拉威西、高雄市六龜區", "s": ""}, {"n": "肉荳蔻", "l": "Myristica fragrans", "t": "精油・純露", "i": "spice", "w": "印尼 · 蘇拉威西", "s": ""}, {"n": "沉香", "l": "Aquilaria sp.", "t": "精油", "i": "wood", "w": "印尼 · 西帝汶 古邦", "s": "只有受傷、被真菌感染的心材才會結香。"}, {"n": "檀香（帝汶）", "l": "Santalum album", "t": "精油", "i": "wood", "w": "印尼 · 西帝汶 古邦", "s": ""}, {"n": "巴布亞檀香", "l": "Santalum macgregorii", "t": "精油", "i": "wood", "w": "印尼 · 巴布亞中部", "s": ""}, {"n": "香柚", "l": "Citrus junos", "t": "精油・純露", "i": "fruit", "w": "日本 · 德島 木頭", "s": ""}, {"n": "吉野杉", "l": "Cryptomeria japonica", "t": "精油", "i": "wood", "w": "日本 · 奈良 吉野", "s": "和台灣新竹五峰的柳杉是同一個種（Cryptomeria japonica），差的是產地與育林方式。"}, {"n": "翌檜", "l": "Thujopsis dolabrata", "t": "精油", "i": "wood", "w": "日本 · 青森 下北・津輕", "s": "日文叫あすなろ——「明天就要成為檜木」。主成分檜木醇（hinokitiol）讓它極耐腐。"}, {"n": "北山杉", "l": "Cryptomeria japonica", "t": "精油", "i": "wood", "w": "日本 · 京都 北山", "s": "和吉野杉、台灣柳杉同種。北山杉是為了茶室床柱育成的，筆直無節。"}, {"n": "杜鵑", "l": "Rhododendron anthopogon", "t": "精油・純露", "i": "leaf", "w": "尼泊爾 · 喜馬拉雅高山地區", "s": "長在海拔三千到五千公尺的高山灌叢，是喜馬拉雅最高的香氣之一。"}, {"n": "杜松漿果", "l": "Juniperus communis", "t": "精油・純露", "i": "fruit", "w": "尼泊爾 · 喜馬拉雅高山地區、法國", "s": ""}, {"n": "香茅", "l": "Cymbopogon winterianus", "t": "精油・純露", "i": "leaf", "w": "印尼 · 西爪哇", "s": "商業上的「爪哇型」香茅就是以這座島命名的。"}, {"n": "檸檬香茅", "l": "Cymbopogon citratus", "t": "精油・純露", "i": "leaf", "w": "印尼 · 西爪哇", "s": ""}, {"n": "大良薑", "l": "Alpinia galanga", "t": "精油・純露", "i": "earth", "w": "印尼 · 中爪哇", "s": ""}, {"n": "手指根", "l": "Boesenbergia rotunda", "t": "精油・純露", "i": "earth", "w": "印尼 · 中爪哇", "s": ""}, {"n": "薑", "l": "Zingiber officinale", "t": "精油・純露", "i": "earth", "w": "印尼 · 中爪哇、馬達加斯加", "s": ""}, {"n": "卡氏乳香", "l": "Boswellia carterii", "t": "精油・純露", "i": "resin", "w": "索馬利蘭 · 薩納格州 卡瑪竇山", "s": ""}, {"n": "波葉乳香", "l": "Boswellia frereana", "t": "精油・純露", "i": "resin", "w": "索馬利蘭 · 薩納格州 卡瑪竇山", "s": "當地稱 Maydi，被視為乳香裡最高的一級。樹脂不溶於水，傳統上拿來咀嚼。"}, {"n": "尼哥乳香", "l": "Boswellia neglecta", "t": "精油", "i": "resin", "w": "索馬利蘭 · 薩納格州 卡瑪竇山", "s": ""}, {"n": "白樺木", "l": "Betula pubescens", "t": "精油", "i": "wood", "w": "挪威 · 考托凱諾（薩米族重鎮）", "s": "薩米人用樺樹皮做容器、做鞋、做屋頂。這棵樹在北方是生活本身。"}, {"n": "甜樺木", "l": "Betula lenta", "t": "精油", "i": "wood", "w": "加拿大 · 南安大略", "s": "樹皮裡的水楊酸甲酯要經過發酵才釋放出來，所以甜樺和冬青聞起來幾乎一樣。"}, {"n": "冬青", "l": "Gaultheria fragrantissima", "t": "精油・純露", "i": "leaf", "w": "尼泊爾 · 喜馬拉雅高山地區", "s": ""}, {"n": "越南沉香", "l": "Aquilaria crassna", "t": "精油", "i": "wood", "w": "越南 · 廣南省 惠安", "s": "只有受傷、被真菌感染的心材才會結香。惠安是這門貿易最老的港口之一。"}, {"n": "義大利永久花", "l": "Helichrysum italicum", "t": "精油・純露", "i": "flower", "w": "法國 · 柯西嘉島", "s": "花開完不會凋，顏色也不褪——名字就是這麼來的。"}, {"n": "土木香", "l": "Dittrichia graveolens", "t": "精油", "i": "flower", "w": "法國 · 柯西嘉島", "s": ""}, {"n": "台灣肖楠木", "l": "Calocedrus formosana", "t": "精油・純露", "i": "wood", "w": "新竹縣五峰鄉 · 永泰林場、南投縣 · 中海拔林地", "s": "台灣特有種，長在中海拔的稜線上。木與籽各蒸一支。"}, {"n": "台灣肖楠籽", "l": "Calocedrus formosana", "t": "精油・純露", "i": "seed", "w": "新竹縣五峰鄉 · 永泰林場、南投縣 · 中海拔林地", "s": ""}, {"n": "岩蘭草", "l": "Chrysopogon zizanioides", "t": "精油・純露", "i": "earth", "w": "高雄市旗山區、海地 · 南省 萊凱一帶", "s": "地上的葉子沒有香氣，要的是地下那叢扎得極深的根。"}, {"n": "紅檜木", "l": "Chamaecyparis formosensis", "t": "精油・純露", "i": "wood", "w": "台東縣關山鎮", "s": "和同一片林子裡的台灣扁柏（Chamaecyparis obtusa var. formosana）是不同的種。"}, {"n": "台灣胭脂玫瑰", "l": "Rosa sp.", "t": "精油・純露", "i": "flower", "w": "高雄市旗山區", "s": ""}, {"n": "臺灣杉", "l": "Taiwania cryptomerioides", "t": "精油・純露", "i": "wood", "w": "新竹縣五峰鄉 · 永泰林場", "s": "和同一片林場的柳杉（Cryptomeria japonica）是不同屬。臺灣杉是台灣特有的巨木，唯一以台灣命名的屬。"}, {"n": "馬告", "l": "Litsea cubeba", "t": "精油・純露", "i": "spice", "w": "台東縣", "s": "泰雅語叫 maqaw。果實有薑、檸檬與胡椒三種氣味疊在一起。"}, {"n": "樟樹", "l": "Cinnamomum camphora", "t": "精油・純露", "i": "wood", "w": "台東縣", "s": "和馬達加斯加的羅文莎葉是同一個種——樟樹被帶到那座島之後化學型變了。"}, {"n": "黃荊", "l": "Vitex negundo", "t": "精油・純露", "i": "leaf", "w": "屏東縣牡丹鄉", "s": "和深根大地的貞潔樹（Vitex agnus-castus）同屬不同種。"}, {"n": "芳香萬壽菊", "l": "Tagetes lemmonii", "t": "精油・純露", "i": "herb", "w": "南投縣 · 中海拔林地", "s": "揉一下葉子就有百香果的氣味，和菊科的苦完全不同。"}, {"n": "香丁", "l": "Citrus sinensis", "t": "精油・純露", "i": "fruit", "w": "台東縣", "s": ""}, {"n": "古雲香脂", "l": "Dipterocarpus turbinatus", "t": "精油", "i": "resin", "w": "印尼 · 婆羅洲 加里曼丹", "s": "龍腦香科的樹脂，從樹幹鑿出的洞緩緩流出。"}, {"n": "丁香", "l": "Syzygium aromaticum", "t": "精油・純露", "i": "spice", "w": "印尼 · 中爪哇", "s": "原生於馬魯古——那幾座島就是歐洲人找了幾百年的「香料群島」。"}, {"n": "香水樹", "l": "Cananga odorata", "t": "精油・純露", "i": "flower", "w": "印尼 · 東爪哇", "s": "和馬達加斯加的特級依蘭是同一個種。爪哇型蒸得久、不分段，氣味比較厚重。"}, {"n": "甜茴香", "l": "Foeniculum vulgare", "t": "精油・純露", "i": "seed", "w": "印尼 · 中爪哇", "s": ""}, {"n": "洋茴香香桃木", "l": "Syzygium anisatum", "t": "精油・純露", "i": "leaf", "w": "澳洲 · 新南威爾斯北部", "s": "原本歸在 Backhousia 屬，後來移到 Syzygium——和丁香成了同屬。野生族群只剩很少，新南威爾斯北部的雨林裡。"}, {"n": "檸檬香桃木", "l": "Backhousia citriodora", "t": "精油・純露", "i": "leaf", "w": "澳洲 · 新南威爾斯北部", "s": "檸檬醛含量可以到九成以上，比檸檬本身還檸檬。"}, {"n": "薄荷尤加利", "l": "Eucalyptus dives", "t": "精油・純露", "i": "leaf", "w": "澳洲 · 新南威爾斯北部", "s": "尤加利裡少數以胡椒酮為主的，氣味偏薄荷不偏桉油醇。"}, {"n": "檸檬細籽", "l": "Leptospermum petersonii", "t": "精油・純露", "i": "leaf", "w": "澳洲 · 新南威爾斯北部", "s": "細籽屬（Leptospermum）裡帶檸檬氣味的那一支。"}, {"n": "波羅尼花", "l": "Boronia megastigma", "t": "精油", "i": "flower", "w": "澳洲 · 塔斯馬尼亞", "s": "原生於西澳，商業栽培卻集中在塔斯馬尼亞。花小、香氣極濃，是最貴的原精之一。"}, {"n": "沉香醇百里香", "l": "Thymus vulgaris CT linalool", "t": "精油・純露", "i": "herb", "w": "西班牙 · 安達盧西亞", "s": "百里香最溫和的一型，沉香醇為主。"}, {"n": "側柏醇百里香", "l": "Thymus vulgaris CT thujanol", "t": "精油・純露", "i": "herb", "w": "西班牙 · 安達盧西亞", "s": "產量最少的一型，只在特定海拔與土壤才長得出來。"}, {"n": "百里酚百里香", "l": "Thymus vulgaris CT thymol", "t": "精油・純露", "i": "herb", "w": "西班牙 · 安達盧西亞", "s": "最強勁的一型，百里酚含量最高。同一個種，三種化學型，氣味與強度差很多。"}, {"n": "錫蘭肉桂", "l": "Cinnamomum verum", "t": "精油・純露", "i": "spice", "w": "斯里蘭卡 · 西南沿海", "s": "錫蘭是斯里蘭卡的舊稱。皮與葉分開蒸是兩支——皮以肉桂醛為主，葉以丁香酚為主，氣味完全不同。"}, {"n": "暹邏安息香", "l": "Styrax tonkinensis", "t": "精油", "i": "resin", "w": "泰國 · 難府一帶", "s": "樹要長到七、八年才割得了脂。香氣是香草與奶糖那一路的暖，定香力強，常是東方調的底。"}, {"n": "欖香脂", "l": "Canarium luzonicum", "t": "精油", "i": "resin", "w": "菲律賓 · 呂宋島 比科爾", "s": "名字來自阿拉伯語，意思大致是「如上，如下」。氣味在乳香與檸檬之間，清亮又帶樹脂的厚。"}, {"n": "薰衣茶樹", "l": "Melaleuca ericifolia", "t": "精油・純露", "i": "leaf", "w": "澳洲 · 新南威爾斯北部", "s": "茶樹的親戚，但沉香醇的比例高，氣味軟得多——像薰衣草走進了茶樹林，名字就是這樣來的。"}, {"n": "澳大利亞提維沉香檀", "l": "Santalum spicatum", "t": "精油", "i": "wood", "w": "澳洲 · 北領地 提維群島", "s": "和西澳金礦帶的密花澳洲檀香同一個種，種在北領地的島上，由提維族人自己的林場經營。半寄生，一定要有宿主樹才活得成。"}, {"n": "鳶尾花", "l": "Iris pallida", "t": "精油", "i": "earth", "w": "義大利 · 托斯卡尼", "s": "香氣不在花上，在根裡。根莖挖出來要陰乾三年以上，鳶尾酮才慢慢生成——是香料裡最貴也最慢的一種。"}, {"n": "金盞菊", "l": "Calendula officinalis", "t": "精油・純露", "i": "flower", "w": "希臘 · 克里特島", "s": "橙黃色的花，曬乾後顏色不太褪。地中海一帶從古代就拿它入藥。"}, {"n": "三裂葉鼠尾草", "l": "Salvia fruticosa", "t": "精油・純露", "i": "leaf", "w": "希臘 · 克里特島", "s": "希臘山坡上最常見的鼠尾草，葉子三裂、毛茸茸的。側柏酮比藥用鼠尾草低得多，是它溫和的原因。"}, {"n": "高地杜松", "l": "Juniperus communis var. montana", "t": "精油・純露", "i": "fruit", "w": "法國 · 上阿爾卑斯省", "s": "毬果要兩到三年才轉黑，高地的更慢。長得慢的樹，香氣反而緊。"}, {"n": "海茴香", "l": "Crithmum maritimum", "t": "精油・純露", "i": "herb", "w": "法國 · 柯西嘉島", "s": "長在被浪打到的礁岩縫裡，肉質的葉子含鹽。氣味是胡蘿蔔籽加海風。"}, {"n": "古巴香脂", "l": "Copaifera reticulata", "t": "精油", "i": "resin", "w": "巴西 · 亞馬遜州", "s": "名字跟古巴無關，是原住民語 copa-íba 的音譯。在樹幹上鑽個洞，油脂會自己流出來，一棵樹可以收上幾十年。"}, {"n": "龍血琥珀脂", "l": "Croton lechleri", "t": "精油", "i": "resin", "w": "秘魯 · 洛雷托", "s": "劃開樹皮流出來的汁是血紅色的，凝固後變深琥珀。當地人直接拿它塗傷口。"}, {"n": "零陵香豆", "l": "Dipteryx odorata", "t": "精油", "i": "fruit", "w": "委內瑞拉 · 奧里諾科河流域、巴西 · 亞馬遜州", "s": "香豆素的來源。乾燥後豆子表面會結出一層白色結晶，像霜。氣味是杏仁、香草與新割乾草之間。"}, {"n": "秘魯香脂", "l": "Myroxylon balsamum var. pereirae", "t": "精油", "i": "resin", "w": "薩爾瓦多 · 拉利伯塔德 香脂海岸", "s": "採脂的方式很特別：先用火烤樹皮，再敲開、裹上布，等香脂滲進布裡，最後把布煮了榨出來。"}, {"n": "印度藏茴香", "l": "Trachyspermum ammi", "t": "精油", "i": "seed", "w": "印度 · 拉賈斯坦", "s": "籽很小，一咬滿口百里酚的辣。印度人煮豆子一定放它。"}, {"n": "神聖羅勒", "l": "Ocimum sanctum", "t": "精油・純露", "i": "herb", "w": "印度 · 北方邦", "s": "在印度它不是香料，是供在家裡的植物。丁香酚為主，氣味辛而清。"}, {"n": "阿拉斯加絲柏", "l": "Callitropsis nootkatensis", "t": "精油・純露", "i": "wood", "w": "美國 · 阿拉斯加東南 錫特卡一帶", "s": "學名裡的 nootkatensis 來自溫哥華島的努特卡。木頭是黃的，耐腐到原住民拿它做獨木舟與圖騰柱。"}, {"n": "白千層", "l": "Melaleuca cajuputi", "t": "精油・純露", "i": "leaf", "w": "印尼 · 中爪哇", "s": "名字來自馬來語 kayu putih，白色的樹——樹皮一層層剝下來是白的。"}, {"n": "阿米香樹", "l": "Amyris balsamifera", "t": "精油", "i": "wood", "w": "海地 · 南省 萊凱一帶", "s": "又叫西印度檀香，其實跟檀香沒有親緣，是芸香科的。木頭含油多到可以直接點來當火把。"}, {"n": "佛手柑", "l": "Citrus bergamia", "t": "精油・純露", "i": "fruit", "w": "義大利 · 卡拉布里亞 雷焦、義大利 · 西西里", "s": "果皮冷壓。伯爵茶的香氣就是它。"}, {"n": "甜橙", "l": "Citrus sinensis", "t": "精油・純露", "i": "fruit", "w": "義大利 · 西西里、巴西", "s": "果皮冷壓，九成以上是檸檬烯。是最便宜也最討喜的一支。"}, {"n": "波旁天竺葵", "l": "Pelargonium graveolens", "t": "精油・純露", "i": "leaf", "w": "埃及 · 尼羅河三角洲、南非", "s": "「波旁」是留尼旺島的舊名，香型就在那裡定下來的。今天世界上大半的波旁型天竺葵其實產自埃及。"}, {"n": "甜馬鬱蘭", "l": "Origanum majorana", "t": "精油・純露", "i": "herb", "w": "埃及 · 尼羅河三角洲", "s": "和牛至同屬，但酚類低得多，氣味是暖的、圓的。埃及是最大的產地。"}, {"n": "岬角白梅", "l": "Coleonema album", "t": "精油・純露", "i": "leaf", "w": "南非 · 西開普 凡波斯", "s": "開滿白色小花的灌木，長在西開普的海岸沙地。葉子一揉就香。"}, {"n": "岬角雪灌木", "l": "Eriocephalus africanus", "t": "精油・純露", "i": "leaf", "w": "南非 · 西開普 凡波斯", "s": "果實成熟時裹著白絨，整叢看起來像積了雪。"}, {"n": "喜馬拉雅雪松", "l": "Cedrus deodara", "t": "精油・純露", "i": "wood", "w": "尼泊爾 · 喜馬拉雅高山地區", "s": "梵語叫 devadāru，神的木頭。長在一千五到三千公尺的山腰上。"}, {"n": "芹菜籽", "l": "Apium graveolens", "t": "精油・純露", "i": "seed", "w": "匈牙利 · 大平原", "s": "籽比米粒還小。氣味不像蔬菜，是濃郁、帶點泥土與補氣的中藥草的鹹。"}, {"n": "法比亞那花", "l": "Fabiana imbricata", "t": "精油・純露", "i": "herb", "w": "阿根廷 · 巴塔哥尼亞 安地斯東麓", "s": "巴塔哥尼亞的小灌木，枝葉鱗片狀像柏。當地馬普切人拿它入藥已久。"}, {"n": "帕拉梅香花", "l": "Adesmia boronioides", "t": "精油・純露", "i": "herb", "w": "阿根廷 · 巴塔哥尼亞 安地斯東麓", "s": "巴塔哥尼亞的特有種，豆科。香氣帶甜，產量極少。"}, {"n": "北美巨冷杉", "l": "Abies grandis", "t": "精油・純露", "i": "leaf", "w": "美國 · 奧勒岡 喀斯喀特山脈", "s": "針葉揉開是柑橘味的，在冷杉裡少見。"}, {"n": "北美高山圓柏", "l": "Juniperus occidentalis", "t": "精油", "i": "wood", "w": "美國 · 奧勒岡 喀斯喀特山脈", "s": "心材帶紫紅，氣味乾而厚。北美原住民拿它做煙燻淨化。"}, {"n": "苞葉永久花", "l": "Helichrysum bracteiferum", "t": "精油・純露", "i": "herb", "w": "馬達加斯加", "s": "馬達加斯加的永久花，和義大利永久花同屬不同種，氣味偏草本與桉油醇，沒有那股蜂蜜咖哩味。"}, {"n": "非洲野蠟菊", "l": "Helichrysum odoratissimum", "t": "精油・純露", "i": "herb", "w": "南非 · 西開普 凡波斯", "s": "南非山坡上到處都是，科伊桑人燒它來薰。名字 odoratissimum 就是「最香的」。"}, {"n": "日本檜木", "l": "Chamaecyparis obtusa", "t": "精油・純露", "i": "wood", "w": "日本 · 奈良 吉野", "s": "日本三大美林都有它。法隆寺的木頭用了一千三百年還撐著，靠的就是這種材。"}, {"n": "伊斯帕塔玫瑰原精", "l": "Rosa damascena", "t": "精油", "i": "flower", "w": "土耳其 · 伊斯帕塔", "s": "與保加利亞的奧圖玫瑰同一個種，差別在萃取：原精用溶劑，奧圖用蒸餾。"}, {"n": "五月玫瑰原精", "l": "Rosa centifolia", "t": "精油", "i": "flower", "w": "法國 · 濱海阿爾卑斯 格拉斯", "s": "一百片花瓣的玫瑰。格拉斯的五月玫瑰一公斤原精要三百多公斤的花。"}, {"n": "刺檜", "l": "Juniperus phoenicea", "t": "精油", "i": "wood", "w": "西班牙", "s": "地中海沿岸乾燥石灰岩坡上的矮刺柏，耐旱耐風。"}, {"n": "葛羅索醒目薰衣草", "l": "Lavandula × intermedia 'Grosso'", "t": "精油・純露", "i": "flower", "w": "法國 · 普羅旺斯 瓦朗索勒", "s": "醒目薰衣草裡種得最多的一個品種，明信片上那一排排紫色花田多半就是它。出油率高，樟腦味也比真正薰衣草明顯。"}, {"n": "檸檬", "l": "Citrus limon", "t": "精油・純露", "i": "fruit", "w": "西班牙 · 穆爾西亞、義大利 · 西西里", "s": "果皮冷壓。壓出來的油不耐放，見光會走味。"}, {"n": "綠香桃木", "l": "Myrtus communis", "t": "精油", "i": "leaf", "w": "北非摩洛哥 · 里夫山區", "s": ""}, {"n": "薑黃", "l": "Curcuma longa", "t": "精油", "i": "earth", "w": "印尼 · 中爪哇、斯里蘭卡 · 西南沿海", "s": ""}, {"n": "紅球薑", "l": "Zingiber zerumbet", "t": "精油", "i": "earth", "w": "印尼 · 中爪哇、高雄市旗山區", "s": ""}, {"n": "穗甘松", "l": "Nardostachys jatamansi", "t": "精油", "i": "earth", "w": "尼泊爾 · 喜馬拉雅高山地區", "s": ""}, {"n": "胡蘿蔔籽", "l": "Daucus carota", "t": "精油・純露", "i": "seed", "w": "匈牙利 · 大平原、摩洛哥 · 中亞特拉斯 阿茲魯", "s": ""}, {"n": "索科特拉龍血", "l": "Dracaena cinnabari", "t": "精油", "i": "resin", "w": "葉門 · 索科特拉島", "s": "龍血樹只長在索科特拉島。傘狀樹冠、樹幹割開流出暗紅的脂，乾了是一顆顆血紅的淚。"}, {"n": "胡椒薄荷", "l": "Mentha × piperita", "t": "精油", "i": "herb", "w": "印度 · 北方邦", "s": "印度北方邦是全世界薄荷油的主產區，收割後就地在田邊蒸餾。"}, {"n": "檸檬薄荷", "l": "Mentha citrata", "t": "精油", "i": "herb", "w": "印度 · 北方邦", "s": "葉子揉開帶著柑橘與佛手柑的甜香，和一般薄荷的涼不一樣。"}, {"n": "普列薄荷", "l": "Mentha pulegium", "t": "精油", "i": "herb", "w": "埃及 · 尼羅河三角洲", "s": "葉片細小、貼地蔓生的薄荷。主成分胡薄荷酮（pulegone）有毒性，孕期與幼兒不宜。"}, {"n": "葡萄柚", "l": "Citrus × paradisi", "t": "精油", "i": "fruit", "w": "義大利 · 西西里", "s": "果皮冷壓，香氣明亮帶一點苦。"}, {"n": "紅桔", "l": "Citrus reticulata", "t": "精油", "i": "fruit", "w": "義大利 · 西西里", "s": "西西里的紅桔果皮深橙偏紅，香氣比綠桔甜而圓。"}, {"n": "天堂椒", "l": "Aframomum melegueta", "t": "精油", "i": "seed", "w": "馬達加斯加", "s": "薑科植物的種籽，嚼起來先是胡椒的辣，接著是柑橘與花香。中世紀歐洲把它當成比胡椒更珍貴的香料。"}, {"n": "藍雲杉", "l": "Picea pungens", "t": "精油", "i": "wood", "w": "美國", "s": "針葉帶著銀藍色的霜，是北美落磯山的高山雲杉。"}, {"n": "塞爾維亞雲杉", "l": "Picea omorika", "t": "精油", "i": "wood", "w": "塞爾維亞", "s": "只長在塞爾維亞與波士尼亞交界的德里納河谷，冰河期留下來的孑遺樹種。"}, {"n": "歐洲赤松", "l": "Pinus sylvestris", "t": "精油", "i": "wood", "w": "保加利亞", "s": "樹皮上半段是橘紅色的，歐洲分布最廣的松樹。"}, {"n": "白烏沉", "l": "Aetoxylon sympetalum", "t": "精油", "i": "wood", "w": "印尼 · 婆羅洲 加里曼丹", "s": "婆羅洲雨林的瑞香科樹木，和沉香同科，木質溫潤帶甜。"}, {"n": "喜馬拉雅冷杉", "l": "Abies spectabilis (D.Don) Mirb.", "t": "精油", "i": "wood", "w": "尼泊爾 · 喜馬拉雅高山地區", "s": "長在喜馬拉雅海拔三千公尺以上的冷杉林，雪線下最後一片森林。"}, {"n": "馬爾圖澳檀", "l": "Santalum spicatum", "t": "精油", "i": "wood", "w": "澳洲 · 西澳內陸", "s": "西澳沙漠中馬爾圖原住民傳統領地上採收的野生澳洲檀香。"}, {"n": "墨西哥聖柏", "l": "Cupressus lusitanica", "t": "精油", "i": "wood", "w": "墨西哥", "s": "墨西哥高原的柏木，教堂與庭院旁常見。"}, {"n": "卡塔菲木", "l": "Cedrelopsis grevei", "t": "精油", "i": "wood", "w": "馬達加斯加", "s": "馬達加斯加西南部乾燥林的特有樹種，當地傳統用樹皮泡浴舒緩疲勞。"}, {"n": "甜羅勒", "l": "Ocimum basilicum", "t": "精油", "i": "herb", "w": "葛摩", "s": "印度洋上的葛摩群島，火山土種出的羅勒香氣甜而清亮。"}, {"n": "摩洛哥藍艾菊", "l": "Tanacetum annuum", "t": "精油", "i": "flower", "w": "摩洛哥", "s": "蒸餾出來的精油是深藍色的，顏色來自母菊天藍烴。"}, {"n": "荳蔻籽", "l": "Elettaria cardamomum", "t": "精油", "i": "seed", "w": "印尼", "s": "被稱作「香料之后」，綠色的果莢裡藏著一粒粒黑色種籽。"}, {"n": "洋茴香籽", "l": "Pimpinella anisum", "t": "精油", "i": "seed", "w": "西班牙", "s": "繖形科小籽，甜而溫暖的茴香氣，是地中海甜點與酒的老味道。"}, {"n": "德國洋甘菊", "l": "Matricaria recutita", "t": "精油", "i": "flower", "w": "埃及", "s": "蒸餾出來是深藍色的油，來自花裡的母菊天藍烴。"}, {"n": "穗花薰衣草", "l": "Lavandula latifolia", "t": "精油", "i": "flower", "w": "西班牙", "s": "長在西班牙乾熱山坡的薰衣草，比真正薰衣草多了一股樟腦的清涼。"}, {"n": "米契爾胡椒薄荷", "l": "Mentha × piperita var. Black Mitcham", "t": "精油", "i": "herb", "w": "美國", "s": "源自英國米契爾的經典胡椒薄荷品系，涼而甜。"}, {"n": "亞基馬小薄荷", "l": "Mentha × piperita", "t": "精油", "i": "herb", "w": "美國", "s": "美國華盛頓州亞基馬谷的胡椒薄荷，清亮細緻。"}, {"n": "NANA綠薄荷", "l": "Mentha spicata", "t": "精油", "i": "herb", "w": "摩洛哥", "s": "摩洛哥薄荷茶用的就是它，甜而不嗆。"}, {"n": "馬鞭草酮迷迭香", "l": "Rosmarinus officinalis CT verbenone", "t": "精油", "i": "herb", "w": "法國", "s": "法國科西嘉一帶的迷迭香化學類型，溫和帶草本甜味。"}, {"n": "桉油醇針葉迷迭香", "l": "Rosmarinus officinalis CT 1,8-cineole", "t": "精油", "i": "herb", "w": "日本", "s": "日本栽種的桉油醇型迷迭香，針葉的清涼感明顯。"}, {"n": "牻牛兒醇百里香", "l": "Thymus vulgaris CT geraniol", "t": "精油", "i": "herb", "w": "西班牙", "s": "百里香裡最溫和的化學類型之一，帶玫瑰般的花香。"}, {"n": "冬季香薄荷", "l": "Satureja montana", "t": "精油", "i": "herb", "w": "阿爾巴尼亞", "s": "巴爾幹石灰岩山坡上的矮灌木，辛辣近似百里香。"}, {"n": "南美酸橙", "l": "Citrus aurantium", "t": "精油", "i": "fruit", "w": "哥倫比亞", "s": "冷壓果皮，比甜橙多一分清苦。"}, {"n": "椪柑", "l": "Citrus poonensis", "t": "精油", "i": "fruit", "w": "台灣", "s": "台灣冬天的年節水果，果皮的香氣甜潤。"}, {"n": "橙西紅柑", "l": "Citrus tangerina", "t": "精油", "i": "fruit", "w": "巴西", "s": "果皮冷壓，香氣甜而柔，像剝開橘子那一瞬間。"}, {"n": "肉荳蔻皮", "l": "Myristica fragrans（假種皮）", "t": "精油", "i": "spice", "w": "印尼", "s": "包在肉荳蔻種仁外的紅色假種皮，香氣比種仁更細更甜。"}, {"n": "畢澄茄", "l": "Piper cubeba", "t": "精油", "i": "spice", "w": "印尼", "s": "帶著小尾巴的胡椒果，辛辣中帶一點涼。"}, {"n": "粉紅胡椒", "l": "Schinus molle", "t": "精油", "i": "spice", "w": "秘魯", "s": "南美秘魯胡椒木的粉紅果實，辛香裡帶著果甜。"}, {"n": "梔子花 GT", "l": "Gardenia jasminoides", "t": "精油", "i": "flower", "w": "印尼", "s": "以生質溶劑萃取再純化的梔子花原精，花香濃郁。"}, {"n": "沙羅白樟", "l": "Cinnamosma fragrans", "t": "精油", "i": "leaf", "w": "馬達加斯加", "s": "馬達加斯加特有的白樟科灌木，葉片清涼帶微甜的樟腦氣。"}, {"n": "雅麗菊", "l": "Psiadia altissima", "t": "精油", "i": "leaf", "w": "馬達加斯加", "s": "馬達加斯加高地的菊科灌木，葉子黏黏的，帶溫和的草本與樹脂香。"}, {"n": "巨香茅", "l": "Cymbopogon giganteus", "t": "精油", "i": "leaf", "w": "馬達加斯加", "s": "比一般香茅高大許多的禾草，香氣柔和不刺激。"}, {"n": "完全依蘭", "l": "Cananga odorata", "t": "精油", "i": "flower", "w": "馬達加斯加", "s": "整段蒸餾、不分級收集的依蘭，香氣從清亮到深沉一次到位。"}];
+const ROUNDS = 10, SECS = 15;
+const $ = id => document.getElementById(id);
+const isleMap = Object.fromEntries(ISLES.map(i => [i.key, i]));
+let deck = [], idx = 0, score = 0, correct = 0, t0 = 0, raf = 0, answered = false, nick = '';
+
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pickDeck() {
+  const per = {}, out = [];
+  for (const it of shuffle(ITEMS.slice())) {
+    if ((per[it.i] || 0) >= 2) continue;
+    per[it.i] = (per[it.i] || 0) + 1; out.push(it);
+    if (out.length === ROUNDS) break;
+  }
+  return out;
+}
+function show(id) { for (const s of ['start', 'play', 'end']) $(s).hidden = s !== id; }
+
+function buildGrid() {
+  const g = $('grid'); g.textContent = '';
+  for (const isl of ISLES) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'isle'; b.dataset.key = isl.key;
+    b.style.background = isl.top;
+    const z = document.createElement('span'); z.className = 'z'; z.textContent = isl.zh;
+    const s = document.createElement('span'); s.className = 's'; s.textContent = isl.sub;
+    b.append(z, s);
+    b.addEventListener('click', () => answer(isl.key));
+    g.appendChild(b);
+  }
+}
+
+function tick() {
+  const left = Math.max(0, SECS - (performance.now() - t0) / 1000);
+  $('bar').style.transform = 'scaleX(' + (left / SECS) + ')';
+  if (left <= 0 && !answered) { answer(null); return; }
+  if (!answered) raf = requestAnimationFrame(tick);
+}
+
+function ask() {
+  const it = deck[idx]; answered = false;
+  $('prog').textContent = '第 ' + (idx + 1) + ' / ' + ROUNDS + ' 題';
+  $('ctype').textContent = it.t;
+  $('cname').textContent = it.n;
+  $('clatin').textContent = it.l;
+  $('cwhere').textContent = it.w ? '產地：' + it.w : '';
+  for (const b of $('grid').children) { b.disabled = false; b.classList.remove('right', 'wrong'); }
+  $('reveal').hidden = true;
+  t0 = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+}
+
+function answer(key) {
+  if (answered) return; answered = true; cancelAnimationFrame(raf);
+  const it = deck[idx], ok = key === it.i;
+  const left = Math.max(0, SECS - (performance.now() - t0) / 1000);
+  const gain = ok ? 100 + Math.round(left * 4) : 0;
+  score += gain; if (ok) correct++;
+  $('pts').textContent = score;
+  for (const b of $('grid').children) {
+    b.disabled = true;
+    if (b.dataset.key === it.i) b.classList.add('right');
+    else if (b.dataset.key === key) b.classList.add('wrong');
+  }
+  const isl = isleMap[it.i];
+  const v = $('verdict');
+  v.className = 'verdict ' + (ok ? 'ok' : 'no');
+  v.textContent = ok ? '答對了！+' + gain + ' 分' : (key ? '差一點！' : '時間到！') + '它住在' + isl.zh + '（' + isl.sub + '）';
+  $('rlead').textContent = isl.lead;
+  $('rstory').textContent = it.s || '';
+  $('rstory').hidden = !it.s;
+  $('next').textContent = idx + 1 < ROUNDS ? '下一題' : '看成績';
+  $('reveal').hidden = false;
+  $('next').focus({ preventScroll: true });
+  $('reveal').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function titleFor(c) {
+  if (c >= 10) return '香調島主';
+  if (c >= 7) return '香氣領航員';
+  if (c >= 4) return '島嶼旅人';
+  return '初訪的旅人';
+}
+
+function finish() {
+  show('end');
+  $('enick').textContent = nick ? nick + ' 的成績' : '你的成績';
+  $('escore').textContent = score;
+  $('ecorrect').textContent = correct;
+  $('etitle').textContent = titleFor(correct);
+  window.scrollTo({ top: 0 });
+}
+
+function start() {
+  nick = $('nick').value.trim().slice(0, 12);
+  deck = pickDeck(); idx = 0; score = 0; correct = 0;
+  $('pts').textContent = '0';
+  show('play'); ask();
+}
+
+$('go').addEventListener('click', start);
+$('nick').addEventListener('keydown', e => { if (e.key === 'Enter') start(); });
+$('next').addEventListener('click', () => { idx++; if (idx < ROUNDS) { ask(); window.scrollTo({ top: 0 }); } else finish(); });
+$('again').addEventListener('click', () => { show('start'); });
+buildGrid();
+show('start');
+</script>
+
+</body></html>
