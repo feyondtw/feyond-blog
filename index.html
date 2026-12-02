@@ -796,7 +796,7 @@ img { max-width: 100%; display: block; }
     if (article.locked) {
       return `
         <div class="new-article-card" style="cursor:default;"
-             data-category="${article.category}" data-date="${article.date}">
+             data-category="${article.category}" data-sub="${article.sub || ''}" data-date="${article.date}">
           <div class="new-article-image">${imgEl}</div>
           <div class="new-article-content">
             <div class="new-article-badges">
@@ -812,7 +812,7 @@ img { max-width: 100%; display: block; }
     }
     return `
       <a href="${href(article)}" class="new-article-card"
-         data-category="${article.category}" data-date="${article.date}">
+         data-category="${article.category}" data-sub="${article.sub || ''}" data-date="${article.date}">
         <div class="new-article-image">${imgEl}</div>
         <div class="new-article-content">
           <div class="new-article-badges">
@@ -838,7 +838,7 @@ img { max-width: 100%; display: block; }
     if (article.locked) {
       return `
         <div class="featured-card" style="cursor:default;opacity:0.6;"
-             data-category="${article.category}" data-date="${article.date}">
+             data-category="${article.category}" data-sub="${article.sub || ''}" data-date="${article.date}">
           <div class="featured-image">${imgEl}</div>
           <div class="featured-badges">
             ${catBadge(article.category)}
@@ -851,7 +851,7 @@ img { max-width: 100%; display: block; }
     }
     return `
       <a href="${href(article)}" class="featured-card"
-         data-category="${article.category}" data-date="${article.date}">
+         data-category="${article.category}" data-sub="${article.sub || ''}" data-date="${article.date}">
         <div class="featured-image">${imgEl}</div>
         <div class="featured-badges">
           ${catBadge(article.category)}
@@ -869,7 +869,7 @@ img { max-width: 100%; display: block; }
     if (article.locked) {
       return `
         <div class="article-list-item${premiumClass}" style="cursor:default;opacity:0.6;"
-             data-category="${article.category}" data-date="${article.date}">
+             data-category="${article.category}" data-sub="${article.sub || ''}" data-date="${article.date}">
           <div class="article-list-info">
             <div class="article-list-badges">
               ${catBadge(article.category)}
@@ -883,7 +883,7 @@ img { max-width: 100%; display: block; }
     }
     return `
       <a href="${href(article)}" class="article-list-item${premiumClass}"
-         data-category="${article.category}" data-date="${article.date}">
+         data-category="${article.category}" data-sub="${article.sub || ''}" data-date="${article.date}">
         <div class="article-list-info">
           <div class="article-list-badges">
             ${newBadge(article.date)}
@@ -899,12 +899,13 @@ img { max-width: 100%; display: block; }
   }
 
   // ── 篩選邏輯 ──────────────────────────────────
-  function filterByCategory(category) {
+  function filterByCategory(category, sub) {
+    const match = el => (category === 'all' || el.dataset.category === category) && (!sub || el.dataset.sub === sub);
     // 最新文章
     const secNew = document.getElementById('section-new');
     const hdNew  = document.getElementById('header-new');
     const newCard = secNew.querySelector('[data-category]');
-    const showNew = newCard && (category === 'all' || newCard.dataset.category === category);
+    const showNew = newCard && match(newCard);
     secNew.style.display = showNew ? '' : 'none';
     hdNew.style.display  = showNew ? '' : 'none';
 
@@ -913,7 +914,7 @@ img { max-width: 100%; display: block; }
     const hdFeat  = document.getElementById('header-featured');
     let visibleFeat = 0;
     secFeat.querySelectorAll('[data-category]').forEach(card => {
-      const show = category === 'all' || card.dataset.category === category;
+      const show = match(card);
       card.style.display = show ? '' : 'none';
       if (show) visibleFeat++;
     });
@@ -925,7 +926,7 @@ img { max-width: 100%; display: block; }
     const hdList  = document.getElementById('header-list');
     let visibleList = 0;
     secList.querySelectorAll('[data-category]').forEach(item => {
-      const show = category === 'all' || item.dataset.category === category;
+      const show = match(item);
       item.style.display = show ? '' : 'none';
       if (show) visibleList++;
     });
@@ -946,7 +947,9 @@ img { max-width: 100%; display: block; }
         const category = this.dataset.category;
         subBotany.classList.toggle('active',  category === 'botany');
         subJourney.classList.toggle('active', category === 'journey');
-        filterByCategory(category);
+        document.querySelectorAll('.subcategory-nav').forEach(nav => nav.querySelectorAll('.subcategory-chip')
+          .forEach((c, i) => c.classList.toggle('active', i === 0)));
+        filterByCategory(category, null);
       });
     });
 
@@ -956,6 +959,19 @@ img { max-width: 100%; display: block; }
         this.parentElement.querySelectorAll('.subcategory-chip')
           .forEach(s => s.classList.remove('active'));
         this.classList.add('active');
+        const category = this.parentElement.id.replace('subcategory-', '');
+        const sub = this.textContent.trim();
+        filterByCategory(category, sub === '全部' ? null : sub);
+      });
+    });
+
+    // 沒有文章的子分類先隱藏
+    document.querySelectorAll('.subcategory-nav').forEach(nav => {
+      const category = nav.id.replace('subcategory-', '');
+      nav.querySelectorAll('.subcategory-chip').forEach((chip, i) => {
+        if (i === 0) return;
+        const sub = chip.textContent.trim();
+        chip.style.display = ARTICLES.some(a => a.category === category && a.sub === sub) ? '' : 'none';
       });
     });
   }
@@ -968,6 +984,7 @@ img { max-width: 100%; display: block; }
       title: "乳香",
       subtitle: "深度全球精油情報 · Boswellia spp.",
       file: "boswellia.html",
+      sub: "樹脂香",
       category: "botany",
       date: "2026-12-02",
       excerpt: "乳香不是一種植物，而是橄欖科的一整個屬——乳香屬 Boswellia，目前分類收 24 種。",
@@ -978,6 +995,7 @@ img { max-width: 100%; display: block; }
       title: "義大利永久花",
       subtitle: "深度全球精油情報 · Helichrysum italicum",
       file: "helichrysum-italicum.html",
+      sub: "花香",
       category: "botany",
       date: "2026-11-23",
       excerpt: "義大利永久花是地中海岩岸與灌叢裡的一種小型菊科灌木，花乾了也不褪色，因此叫「永久花」（Immortelle）。它的精油得油率極低，而且產地不同，香氣與成分可以差到像兩支油：科西嘉的油以甜美果香的乙酸橙花酯為主，巴爾幹的油則常帶較多松針感的 α-蒎烯與木質辛香的倍半萜。",
@@ -988,11 +1006,12 @@ img { max-width: 100%; display: block; }
       title: "巴爾幹半島｜摺痕大地綻出的不凋花",
       subtitle: "永久花 Helichrysum · 戰火後重新綻放的產區",
       file: "helichrysum.html",
+      sub: "歐洲",
       category: "journey",
       date: "2026-11-22",
       written: "2022-10-02",
       excerpt: "永久花，學名由希臘文 helios（太陽）和 chrysos（金黃）組成。曾經的南斯拉夫是永久花的大宗出口地，戰火之後，巴爾幹的農家重新投入栽種——一位蒙特內哥羅大姊的故事，讓我更珍惜每一瓶差異化的精油。",
-      image: "Helichrysum Italicum main.jpg",
+      image: "helichrysum-balkan-card.jpg",
       premium: false
     },
     {
@@ -1049,6 +1068,7 @@ img { max-width: 100%; display: block; }
       title: "慈悲的淚珠",
       subtitle: "岩玫瑰 · 安達盧西亞的凝脂傳說",
       file: "cistus-labdanum.html",
+      sub: "歐洲",
       category: "journey",
       date: "2026-04-05",
       excerpt: "在地人稱為「基督的淚珠」，古埃及人稱為「奧西里斯之淚」。從安達盧西亞丘陵的白色花海，到貝克爾家族守護的傳統採集，再到台灣安寧病房的止血實證...",
@@ -1069,6 +1089,7 @@ img { max-width: 100%; display: block; }
       title: "月光下的華韻香 — 白玉蘭",
       subtitle: "Michelia alba",
       file: "michelia-alba.html",
+      sub: "台灣",
       category: "journey",
       date: "2022-08-28",
       excerpt: "大武山下的玉蘭田，與農民潘北北合作十年，從無毒栽種到安寧照護的臨床奇蹟，這是台灣在地純露萃取的芳香農業實踐之路...",
@@ -1079,6 +1100,7 @@ img { max-width: 100%; display: block; }
       title: "保加利亞玫瑰特輯報導",
       subtitle: "",
       file: "bulgarian-rose.html",
+      sub: "歐洲",
       category: "journey",
       date: "2013-06-25",
       excerpt: "凌晨四點的採收，與時間賽跑的芬芳。三噸花瓣萃取一公斤精油的珍貴記錄...",
@@ -1100,6 +1122,7 @@ img { max-width: 100%; display: block; }
       title: "藍雲杉",
       subtitle: "Picea pungens",
       file: "blue-spruce.html",
+      sub: "針葉木",
       category: "botany",
       date: "2026-03-10",
       excerpt: "科羅拉多高原的清涼氣息，針葉間的寧靜冥想...",
@@ -1110,6 +1133,7 @@ img { max-width: 100%; display: block; }
       title: "花梨木",
       subtitle: "Aniba rosaeodora",
       file: "rosewood.html",
+      sub: "根木",
       category: "botany",
       date: "2026-03-05",
       excerpt: "亞馬遜雨林的珍貴禮物，玫瑰與森林的相遇...",
@@ -1132,6 +1156,7 @@ img { max-width: 100%; display: block; }
       title: "越南芽莊沉香",
       subtitle: "",
       file: "vietnam-oud.html",
+      sub: "越南",
       category: "journey",
       date: "2026-02-20",
       excerpt: "Trang 夫人的家族傳承，三代人守護的蒸餾工藝...",
@@ -1143,6 +1168,7 @@ img { max-width: 100%; display: block; }
       title: "阿曼乳香",
       subtitle: "Boswellia sacra",
       file: "frankincense.html",
+      sub: "樹脂香",
       category: "botany",
       date: "2026-02-15",
       excerpt: "沙漠中的神聖之淚，古老貿易路線上的白色黃金...",
