@@ -900,38 +900,27 @@ img { max-width: 100%; display: block; }
 
   // ── 篩選邏輯 ──────────────────────────────────
   function filterByCategory(category, sub) {
-    const match = el => (category === 'all' || el.dataset.category === category) && (!sub || el.dataset.sub === sub);
-    // 最新文章
-    const secNew = document.getElementById('section-new');
-    const hdNew  = document.getElementById('header-new');
-    const newCard = secNew.querySelector('[data-category]');
-    const showNew = newCard && match(newCard);
-    secNew.style.display = showNew ? '' : 'none';
-    hdNew.style.display  = showNew ? '' : 'none';
-
-    // 精選文章
-    const secFeat = document.getElementById('section-featured');
-    const hdFeat  = document.getElementById('header-featured');
-    let visibleFeat = 0;
-    secFeat.querySelectorAll('[data-category]').forEach(card => {
-      const show = match(card);
-      card.style.display = show ? '' : 'none';
-      if (show) visibleFeat++;
-    });
-    secFeat.style.display = visibleFeat > 0 ? '' : 'none';
-    hdFeat.style.display  = visibleFeat > 0 ? '' : 'none';
-
-    // 所有文章
-    const secList = document.getElementById('section-list');
-    const hdList  = document.getElementById('header-list');
-    let visibleList = 0;
-    secList.querySelectorAll('[data-category]').forEach(item => {
-      const show = match(item);
-      item.style.display = show ? '' : 'none';
-      if (show) visibleList++;
-    });
-    secList.style.display = visibleList > 0 ? '' : 'none';
-    hdList.style.display  = visibleList > 0 ? '' : 'none';
+    const all = category === 'all' && !sub;
+    const secNew = document.getElementById('section-new'), hdNew = document.getElementById('header-new');
+    const secFeat = document.getElementById('section-featured'), hdFeat = document.getElementById('header-featured');
+    const secList = document.getElementById('section-list'), hdList = document.getElementById('header-list');
+    const grid = document.getElementById('grid-featured');
+    const label = hdFeat.querySelector('.section-label');
+    // 全部：回到首頁原版面（最新／精選／所有文章）
+    if (all) {
+      [secNew, hdNew, secFeat, hdFeat, secList, hdList].forEach(el => el.style.display = '');
+      label.textContent = '精選文章';
+      grid.innerHTML = ARTICLES.slice(1, 4).map(renderFeatured).join('');
+      secList.querySelectorAll('[data-category]').forEach(el => el.style.display = '');
+      return;
+    }
+    // 篩選中：符合的文章全部以圖卡呈現，隱藏最新與純文字清單
+    const hits = ARTICLES.filter(a => (category === 'all' || a.category === category) && (!sub || a.sub === sub));
+    [secNew, hdNew, secList, hdList].forEach(el => el.style.display = 'none');
+    secFeat.style.display = ''; hdFeat.style.display = '';
+    label.textContent = (CAT[category]?.label || '全部') + (sub ? ' · ' + sub : '') + `（${hits.length}）`;
+    grid.innerHTML = hits.length ? hits.map(renderFeatured).join('')
+      : '<p style="grid-column:1/-1;text-align:center;color:#A8A29A;padding:40px 0">這個分類還沒有文章</p>';
   }
 
   // ── Tab 點擊 ──────────────────────────────────
@@ -1048,7 +1037,7 @@ img { max-width: 100%; display: block; }
       title: "從銀杏到天竺葵：空不是虛無",
       subtitle: "Pelargonium graveolens · 波旁天竺葵",
       file: "geranium-bourbon.html",
-      category: "botany",
+      category: "philosophy",
       date: "2026-04-17",
       excerpt: "從梁朝偉的新片出發，經過1966年紐約CIA測謊專家的夜晚，轉進兩千五百年前佛陀的菩提樹下，再走到印度洋上一座被殖民過的火山島——一篇關於「空」、關於「原初感知」的12分鐘深度長文。限時兩日免費開放。",
       image: "geranium-bourbon-main.jpg",
@@ -1126,7 +1115,7 @@ img { max-width: 100%; display: block; }
       category: "botany",
       date: "2026-03-10",
       excerpt: "科羅拉多高原的清涼氣息，針葉間的寧靜冥想...",
-      image: "",
+      image: "藍杉_Main.avif",
       premium: false
     },
     {
