@@ -107,17 +107,6 @@
     "premium": false
   },
   {
-    "title": "沉香與時間",
-    "subtitle": "",
-    "file": "oud-time.html",
-    "category": "philosophy",
-    "date": "2026-03-15",
-    "excerpt": "傷痕如何成為芬芳。沉香的形成需要數十年，這是大自然的療癒哲學...",
-    "image": "沉香.jpg",
-    "premium": true,
-    "locked": true
-  },
-  {
     "title": "藍雲杉",
     "subtitle": "Picea pungens · 在自己的土地上靜靜站立",
     "file": "blue-spruce.html",
@@ -129,51 +118,14 @@
     "sub": "針葉木"
   },
   {
-    "title": "花梨木",
-    "subtitle": "Aniba rosaeodora",
-    "file": "rosewood.html",
-    "category": "botany",
-    "date": "2026-03-05",
-    "excerpt": "亞馬遜雨林的珍貴禮物，玫瑰與森林的相遇...",
-    "image": "",
-    "premium": false,
-    "locked": true,
-    "sub": "根木"
-  },
-  {
     "title": "沙漠之靈",
     "subtitle": "",
     "file": "desert-spirit.html",
     "category": "philosophy",
     "date": "2026-02-28",
     "excerpt": "歐姬芙的新墨西哥，在乾燥的空氣中尋找生命的香氣...",
-    "image": "",
-    "premium": false,
-    "locked": true
-  },
-  {
-    "title": "越南芽莊沉香",
-    "subtitle": "",
-    "file": "vietnam-oud.html",
-    "category": "journey",
-    "date": "2026-02-20",
-    "excerpt": "Trang 夫人的家族傳承，三代人守護的蒸餾工藝...",
-    "image": "",
-    "premium": true,
-    "locked": true,
-    "sub": "越南"
-  },
-  {
-    "title": "阿曼乳香",
-    "subtitle": "Boswellia sacra",
-    "file": "frankincense.html",
-    "category": "botany",
-    "date": "2026-02-15",
-    "excerpt": "沙漠中的神聖之淚，古老貿易路線上的白色黃金...",
-    "image": "",
-    "premium": true,
-    "locked": true,
-    "sub": "樹脂香"
+    "image": "https://cdn-next.cybassets.com/s/files/17640/ckeditor/pictures/content_d2c94767-22e4-4fa5-aec8-ebf862a9c8ff.jpg",
+    "premium": false
   },
   {
     "title": "月光下的華韻香 — 白玉蘭",

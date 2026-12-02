@@ -772,7 +772,7 @@ img { max-width: 100%; display: block; }
   }
 
   function premiumBadge(premium) {
-    return premium ? `<span class="badge badge-premium">Premium</span>` : '';
+    return '';  // 2026-12-02 全面開放：不顯示 Premium
   }
 
   function newBadge(dateStr) {
@@ -780,11 +780,11 @@ img { max-width: 100%; display: block; }
   }
 
   function href(article) {
-    return article.file + (article.premium ? '?paywall=true' : '');
+    return article.file;  // 2026-12-02 全面開放：不再加 ?paywall=true
   }
 
   function imgSrc(image) {
-    return image ? IMAGE_BASE + image : '';
+    return image ? (/^https?:/.test(image) ? image : IMAGE_BASE + image) : '';
   }
 
   // ── 最新文章卡片（大卡，左圖右文）──────────────
@@ -1097,17 +1097,6 @@ img { max-width: 100%; display: block; }
       premium: true
     },
     {
-      title: "沉香與時間",
-      subtitle: "",
-      file: "oud-time.html",
-      category: "philosophy",
-      date: "2026-03-15",
-      excerpt: "傷痕如何成為芬芳。沉香的形成需要數十年，這是大自然的療癒哲學...",
-      image: "沉香.jpg",
-      premium: true,
-      locked: true
-    },
-    {
       title: "藍雲杉",
       subtitle: "Picea pungens",
       file: "blue-spruce.html",
@@ -1119,51 +1108,14 @@ img { max-width: 100%; display: block; }
       premium: false
     },
     {
-      title: "花梨木",
-      subtitle: "Aniba rosaeodora",
-      file: "rosewood.html",
-      sub: "根木",
-      category: "botany",
-      date: "2026-03-05",
-      excerpt: "亞馬遜雨林的珍貴禮物，玫瑰與森林的相遇...",
-      image: "",
-      premium: false,
-      locked: true
-    },
-    {
       title: "沙漠之靈",
       subtitle: "",
       file: "desert-spirit.html",
       category: "philosophy",
       date: "2026-02-28",
       excerpt: "歐姬芙的新墨西哥，在乾燥的空氣中尋找生命的香氣...",
-      image: "",
-      premium: false,
-      locked: true
-    },
-    {
-      title: "越南芽莊沉香",
-      subtitle: "",
-      file: "vietnam-oud.html",
-      sub: "越南",
-      category: "journey",
-      date: "2026-02-20",
-      excerpt: "Trang 夫人的家族傳承，三代人守護的蒸餾工藝...",
-      image: "",
-      premium: true,
-      locked: true
-    },
-    {
-      title: "阿曼乳香",
-      subtitle: "Boswellia sacra",
-      file: "frankincense.html",
-      sub: "樹脂香",
-      category: "botany",
-      date: "2026-02-15",
-      excerpt: "沙漠中的神聖之淚，古老貿易路線上的白色黃金...",
-      image: "",
-      premium: true,
-      locked: true
+      image: "https://cdn-next.cybassets.com/s/files/17640/ckeditor/pictures/content_d2c94767-22e4-4fa5-aec8-ebf862a9c8ff.jpg",
+      premium: false
     }
   ];
 
