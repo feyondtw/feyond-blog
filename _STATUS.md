@@ -1,6 +1,6 @@
 # 飛揚細籽 FEYOND · 當前狀態同步檔
 
-**最後更新：** 2026-12-02
+**最後更新：** 2026-12-18
 **用途：** 任何 Claude 對話或協作者開始工作前，**先讀這個檔案對齊現況**。
 ---
 
@@ -8,6 +8,20 @@
 - 首頁不再加 `?paywall=true`、不顯示 Premium 標記：所有文章直接全文閱讀（文章頁的付費牆只在網址帶 ?paywall=true 時出現）。
 - 移除尚無內容的「等候解鎖」佔位卡：oud-time、vietnam-oud、frankincense（檔案不存在）、rosewood（內文待補充）；desert-spirit 解鎖。
 - 首頁子分類篩選可用：文章加 `sub` 欄位（植物誌：針葉木／樹脂香／花香／根木…；產區尋香：台灣／越南／歐洲…），無文章的子分類自動隱藏；篩選結果以圖卡呈現。
+
+## 2026-12-18 追蹤與搜尋設定
+- 付費維持不鎖：文章普及之前先全面開放（Feyond 決定）。haridwar-ganga 原本仍被鎖住，已改為只有網址帶 ?paywall=true 才顯示付費牆。
+- GA4 完整追蹤起算日：2026-12-18（15 篇文章、首頁、about 都有基本碼與 js/feyond-analytics.js）。
+- 每篇文章已補搜尋摘要、canonical、分享縮圖（`images/og/檔名.jpg`，1200×630 JPG）與文末延伸閱讀。
+- 首頁 `#section-list` 內有一份靜態文章清單給搜尋引擎讀，畫面仍由 JS 產生。
+
+**新增文章時要一起做：**
+1. `</head>` 前放 GA4 基本碼，`</body>` 前放 `<script src="js/feyond-analytics.js"></script>`
+2. 補 description、canonical、og 標籤與分享縮圖
+3. 文末放延伸閱讀
+4. 更新 articles.json、index.html 的 ARTICLES 與靜態清單、sitemap.xml
+
+---
 
 ## 已發布文章（13 篇，按上架日期排序）
 

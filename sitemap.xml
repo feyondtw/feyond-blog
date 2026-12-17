@@ -6,21 +6,21 @@
        ═══════════════════════════════════════ -->
   <url>
     <loc>https://feyond.muzen.store/</loc>
-    <lastmod>2026-04-18</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://feyond.muzen.store/about.html</loc>
-    <lastmod>2026-04-10</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://feyond.muzen.store/contact.html</loc>
-    <lastmod>2026-04-18</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -32,7 +32,7 @@
   <!-- 廣藿香 -->
   <url>
     <loc>https://feyond.muzen.store/patchouli.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -40,7 +40,7 @@
   <!-- 乳香 -->
   <url>
     <loc>https://feyond.muzen.store/boswellia.html</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -48,7 +48,7 @@
   <!-- 義大利永久花 -->
   <url>
     <loc>https://feyond.muzen.store/helichrysum-italicum.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -56,7 +56,7 @@
   <!-- 巴爾幹半島｜摺痕大地綻出的不凋花 -->
   <url>
     <loc>https://feyond.muzen.store/helichrysum.html</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -64,7 +64,7 @@
   <!-- 輸了，笑著認 -->
   <url>
     <loc>https://feyond.muzen.store/wager-honored.html</loc>
-    <lastmod>2026-07-12</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -72,7 +72,7 @@
   <!-- 恆河水流過的聖性 -->
   <url>
     <loc>https://feyond.muzen.store/haridwar-ganga.html</loc>
-    <lastmod>2026-05-24</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -80,7 +80,15 @@
   <!-- 沙漠之靈 -->
   <url>
     <loc>https://feyond.muzen.store/desert-spirit.html</loc>
-    <lastmod>2026-02-28</lastmod>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Śīrṣāsana：翻轉，才是回家 -->
+  <url>
+    <loc>https://feyond.muzen.store/sirsasana.html</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -88,7 +96,7 @@
   <!-- 從銀杏到天竺葵：空不是虛無 -->
   <url>
     <loc>https://feyond.muzen.store/geranium-bourbon.html</loc>
-    <lastmod>2026-04-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -96,7 +104,7 @@
   <!-- 收攝 Pratyahara -->
   <url>
     <loc>https://feyond.muzen.store/pratyahara.html</loc>
-    <lastmod>2026-04-10</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -104,7 +112,7 @@
   <!-- 慈悲的淚珠：岩玫瑰 -->
   <url>
     <loc>https://feyond.muzen.store/cistus-labdanum.html</loc>
-    <lastmod>2026-04-05</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -112,7 +120,7 @@
   <!-- 薜琉璃調香創作 -->
   <url>
     <loc>https://feyond.muzen.store/vaidurya.html</loc>
-    <lastmod>2026-04-03</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -120,7 +128,7 @@
   <!-- 藍雲杉 -->
   <url>
     <loc>https://feyond.muzen.store/blue-spruce.html</loc>
-    <lastmod>2026-03-10</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -128,7 +136,7 @@
   <!-- 月光下的華韻香：白玉蘭 -->
   <url>
     <loc>https://feyond.muzen.store/michelia-alba.html</loc>
-    <lastmod>2026-03-01</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -136,7 +144,7 @@
   <!-- 保加利亞玫瑰特輯 -->
   <url>
     <loc>https://feyond.muzen.store/bulgarian-rose.html</loc>
-    <lastmod>2026-03-01</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

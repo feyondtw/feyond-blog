@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>恆河水流過的聖性｜哈里瓦的自我修復之旅｜飛揚細籽 FEYOND</title>
+<link rel="canonical" href="https://feyond.muzen.store/haridwar-ganga.html">
+<meta property="og:site_name" content="飛揚細籽 FEYOND">
+<meta property="og:type" content="article">
+<meta property="og:title" content="恆河水流過的聖性｜哈里瓦的自我修復之旅｜飛揚細籽 FEYOND">
+<meta property="og:description" content="從濕婆髮髻接住天界恆河、Bhagiratha 千年苦行、Ganga Aarti 夜祭,到 2008 年創業低谷的親身穿越——這條從天上落下來的河,如何啟動了我在芳療事業的第一次轉骨。">
+<meta property="og:url" content="https://feyond.muzen.store/haridwar-ganga.html">
+<meta property="og:image" content="https://feyond.muzen.store/images/og/haridwar-ganga.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="從濕婆髮髻接住天界恆河、Bhagiratha 千年苦行、Ganga Aarti 夜祭,到 2008 年創業低谷的親身穿越——這條從天上落下來的河,如何啟動了我在芳療事業的第一次轉骨。">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NPM5W1XHKG"></script>
@@ -448,6 +456,13 @@ img { max-width: 100%; display: block; }
 
 </div>
 
+<!-- 延伸閱讀 -->
+<nav class="related-reading" style="max-width:680px;margin:0 auto;padding:40px 24px;text-align:center;">
+  <p style="font-size:12px;letter-spacing:0.25em;color:#8A6A34;margin-bottom:12px;">延伸閱讀</p>
+  <a href="sirsasana.html" style="display:block;font-size:16px;line-height:2.2;color:#4A4540;">Śīrṣāsana：翻轉，才是回家 →</a>
+  <a href="vaidurya.html" style="display:block;font-size:16px;line-height:2.2;color:#4A4540;">從企業修羅場到東方淨琉璃光 →</a>
+</nav>
+
 <!-- ARTICLE FOOTER -->
 <footer class="article-footer">
   <p>感謝您閱讀這篇文章。願香氣陪你走過每一段低谷與聖性。</p>
@@ -526,6 +541,9 @@ img { max-width: 100%; display: block; }
 
   const isMember = localStorage.getItem('feyondMember') === 'true';
 
+  // 2026-12-02 全面開放：只有網址帶 ?paywall=true 時才顯示付費牆（與其他文章一致）
+  const isPaywall = new URLSearchParams(window.location.search).get('paywall') === 'true';
+
   const fullContent = document.getElementById('full-content');
   const paywallBlock = document.getElementById('paywall-block');
   const freeBanner = document.getElementById('freeBanner');
@@ -534,7 +552,7 @@ img { max-width: 100%; display: block; }
   // 顯示邏輯：
   // 1. 限時免費期間 OR 已是會員 → 全文開放，隱藏 paywall
   // 2. 過了限時期間且非會員 → 顯示 paywall，隱藏完整內容
-  if (isInFreePeriod || isMember) {
+  if (isInFreePeriod || isMember || !isPaywall) {
     fullContent.style.display = 'block';
     paywallBlock.style.display = 'none';
     // 限時期間顯示 banner 與會員邀請；非會員看到的會員邀請有引流效果
