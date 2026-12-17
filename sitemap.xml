@@ -29,6 +29,62 @@
        文章頁（依時間由新到舊）
        ═══════════════════════════════════════ -->
 
+  <!-- 廣藿香 -->
+  <url>
+    <loc>https://feyond.muzen.store/patchouli.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 乳香 -->
+  <url>
+    <loc>https://feyond.muzen.store/boswellia.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 義大利永久花 -->
+  <url>
+    <loc>https://feyond.muzen.store/helichrysum-italicum.html</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 巴爾幹半島｜摺痕大地綻出的不凋花 -->
+  <url>
+    <loc>https://feyond.muzen.store/helichrysum.html</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 輸了，笑著認 -->
+  <url>
+    <loc>https://feyond.muzen.store/wager-honored.html</loc>
+    <lastmod>2026-07-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 恆河水流過的聖性 -->
+  <url>
+    <loc>https://feyond.muzen.store/haridwar-ganga.html</loc>
+    <lastmod>2026-05-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 沙漠之靈 -->
+  <url>
+    <loc>https://feyond.muzen.store/desert-spirit.html</loc>
+    <lastmod>2026-02-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- 從銀杏到天竺葵：空不是虛無 -->
   <url>
     <loc>https://feyond.muzen.store/geranium-bourbon.html</loc>

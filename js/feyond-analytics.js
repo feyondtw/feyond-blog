@@ -34,7 +34,9 @@
    * 觸發條件: footer 元素進入視窗中央以上
    */
   function setupReadCompleteTracking() {
-    const footer = document.querySelector('.article-footer');
+    // 部分文章(body 帶 data-theme)沒有 .article-footer,改用 .site-footer
+    const footer = document.querySelector('.article-footer') ||
+      document.querySelector('body[data-theme] .site-footer');
     if (!footer) return; // 非文章頁,跳過
 
     // 從 <title> 抓取文章名作為事件參數
@@ -69,7 +71,8 @@
 
       const href = link.getAttribute('href') || '';
       const isMembershipLink =
-        href.includes('cyberbiz.co/products/feyond-membership') ||
+        href.includes('/products/feyond-membership') ||
+        (link.matches('.cta-btn, .invite-btn') && href.includes('dhyana.store')) ||
         href.includes('contact.html');
 
       if (!isMembershipLink) return;
@@ -140,7 +143,7 @@
 
     document.addEventListener('click', function(e) {
       const card = e.target.closest(
-        '.article-card, .featured-card, .list-item, [data-article-card]'
+        '.new-article-card, .article-list-item, .article-card, .featured-card, .list-item, [data-article-card]'
       );
       if (!card) return;
 
@@ -157,7 +160,8 @@
       // 判斷卡片位置區塊
       let section = 'unknown';
       if (card.classList.contains('featured-card')) section = 'featured';
-      else if (card.classList.contains('list-item')) section = 'list';
+      else if (card.classList.contains('new-article-card')) section = 'new';
+      else if (card.classList.contains('article-list-item') || card.classList.contains('list-item')) section = 'list';
       else if (card.classList.contains('article-card')) section = 'cards';
 
       gtag('event', 'article_card_click', {
