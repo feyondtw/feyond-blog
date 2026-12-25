@@ -745,6 +745,7 @@ img { max-width: 100%; display: block; }
 </div>
 <section class="article-list" id="section-list">
 <!-- 靜態清單：讓搜尋引擎不執行 JS 也找得到文章；頁面載入後會由下方 JS 覆蓋 -->
+<a href="rose-centifolia.html" class="article-list-item"><div class="article-list-info"><div class="article-list-badges"><span class="badge badge-category" style="border-color:#2D4A3E;color:#2D4A3E;">植物誌</span></div><h3 class="article-list-title">千葉玫瑰</h3><p class="article-list-excerpt">一朵花，上百片花瓣。它是法國格拉斯每年五月盛開的玫瑰——千葉玫瑰，也是 1921 年問世的香奈兒五號的重要花材之一。根據產業報導，二十世紀初，格拉斯一帶一年採收的千葉玫瑰最多將近三千噸；到了 2011 年，一年只剩不到一百噸。</p></div><p class="article-list-meta">2026-12-25</p><span class="article-list-arrow">→</span></a>
 <a href="patchouli.html" class="article-list-item"><div class="article-list-info"><div class="article-list-badges"><span class="badge badge-category" style="border-color:#2D4A3E;color:#2D4A3E;">植物誌</span></div><h3 class="article-list-title">廣藿香</h3><p class="article-list-excerpt">全世界大約八成以上的廣藿香精油來自印尼，但廣藿香不是印尼原生的植物。一百多年來，它的產區從馬來半島、新加坡，搬到蘇門答臘、爪哇，再搬到蘇拉威西。為什麼一直搬家？業界常說是「土地累了」；也有研究者說，是種法的問題。</p></div><p class="article-list-meta">2026-12-17</p><span class="article-list-arrow">→</span></a>
 <a href="boswellia.html" class="article-list-item"><div class="article-list-info"><div class="article-list-badges"><span class="badge badge-category" style="border-color:#2D4A3E;color:#2D4A3E;">植物誌</span></div><h3 class="article-list-title">乳香</h3><p class="article-list-excerpt">乳香不是一種植物，而是橄欖科的一整個屬——乳香屬 Boswellia，目前分類收 24 種。</p></div><p class="article-list-meta">2026-12-02</p><span class="article-list-arrow">→</span></a>
 <a href="helichrysum-italicum.html" class="article-list-item"><div class="article-list-info"><div class="article-list-badges"><span class="badge badge-category" style="border-color:#2D4A3E;color:#2D4A3E;">植物誌</span></div><h3 class="article-list-title">義大利永久花</h3><p class="article-list-excerpt">義大利永久花是地中海岩岸與灌叢裡的一種小型菊科灌木，花乾了也不褪色，因此叫「永久花」（Immortelle）。它的精油得油率極低，而且產地不同，香氣與成分可以差到像兩支油：科西嘉的油以甜美果香的乙酸橙花酯為主，巴爾幹的油則常帶較多松針感的 α-蒎烯與木質辛香的倍半萜。</p></div><p class="article-list-meta">2026-11-23</p><span class="article-list-arrow">→</span></a>
@@ -994,6 +995,17 @@ img { max-width: 100%; display: block; }
   // 文章資料直接內嵌於此（與根目錄的 articles.json 保持同步）
   // 新增文章時：① 在下方陣列最前面加一筆 ② 同步更新 articles.json
   const ARTICLES = [
+    {
+      title: "千葉玫瑰",
+      subtitle: "深度全球精油情報 · Rosa × centifolia",
+      file: "rose-centifolia.html",
+      sub: "花香",
+      category: "botany",
+      date: "2026-12-25",
+      excerpt: "一朵花，上百片花瓣。它是法國格拉斯每年五月盛開的玫瑰——千葉玫瑰，也是 1921 年問世的香奈兒五號的重要花材之一。根據產業報導，二十世紀初，格拉斯一帶一年採收的千葉玫瑰最多將近三千噸；到了 2011 年，一年只剩不到一百噸。",
+      image: "rose-centifolia-hero.jpg",
+      premium: false
+    },
     {
       title: "廣藿香",
       subtitle: "深度全球精油情報 · Pogostemon cablin",

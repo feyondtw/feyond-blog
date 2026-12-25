@@ -29,6 +29,14 @@
        文章頁（依時間由新到舊）
        ═══════════════════════════════════════ -->
 
+  <!-- 千葉玫瑰 -->
+  <url>
+    <loc>https://feyond.muzen.store/rose-centifolia.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
   <!-- 廣藿香 -->
   <url>
     <loc>https://feyond.muzen.store/patchouli.html</loc>
