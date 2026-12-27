@@ -397,6 +397,38 @@ a { color: inherit; text-decoration: none; }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 })();
+
+// 改用 FormSubmit AJAX 送出：一般 POST 會被轉址成 GET 而出現「Form should POST」
+(function() {
+  const form = document.getElementById('contactForm');
+  const btn = form.querySelector('.form-submit');
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+    delete data._next;
+    btn.disabled = true;
+    btn.textContent = '送出中⋯';
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/feyond@dhyana.com.tw', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const json = await res.json();
+      if (String(json.success) === 'true') {
+        document.getElementById('successMsg').classList.add('active');
+        form.style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      throw new Error(json.message || 'send failed');
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = '送出訊息';
+      alert('訊息暫時無法送出，請直接寫信到 feyond@dhyana.com.tw，謝謝。');
+    }
+  });
+})();
 </script>
 
 </body>
