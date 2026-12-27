@@ -27,7 +27,7 @@
 
 | 上架日 | 檔名 | 標題 | 分類 | Premium |
 |---|---|---|---|---|
-| 2026-12-25 | rose-centifolia.html | 千葉玫瑰（深度全球精油情報） | 植物誌 botany | —（免費） |
+| 2026-12-25 | rose-centifolia.html | 千葉玫瑰（深度全球精油情報）【2026-12-27 暫不公開：已從列表／sitemap 移除、加 noindex，網址仍可開】 | 植物誌 botany | —（免費） |
 | 2026-12-17 | patchouli.html | 廣藿香（深度全球精油情報） | 植物誌 botany | —（免費） |
 | 2026-12-02 | boswellia.html | 乳香（深度全球精油情報） | 植物誌 botany | —（免費） |
 | 2026-11-23 | helichrysum-italicum.html | 義大利永久花（深度全球精油情報） | 植物誌 botany | —（免費） |
